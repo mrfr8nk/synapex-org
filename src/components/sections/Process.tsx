@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
+import { useRef } from "react";
 import { SectionHeader } from "./Services";
 import { FadeIn } from "@/components/FadeIn";
 import { Search, Pencil, Code2, Rocket, Headphones } from "lucide-react";
@@ -47,6 +48,8 @@ const steps = [
 ];
 
 export function Process() {
+  const list = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.8", "end 0.5"] });
   return (
     <section className="relative py-32 px-6 overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
@@ -59,7 +62,8 @@ export function Process() {
           />
         </FadeIn>
 
-        <div className="mt-20 space-y-6">
+        <div ref={list} className="relative mt-20 space-y-6 pl-6">
+          <motion.div aria-hidden="true" style={{ scaleY: scrollYProgress }} className="absolute left-0 top-0 h-full w-0.5 origin-top bg-gradient-to-b from-cyan-300 to-violet-400" />
           {steps.map((step, i) => {
             const Icon = step.icon;
             const isEven = i % 2 === 1;

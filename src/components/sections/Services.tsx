@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { Decode } from "@/components/ScrollFX";
 import { iconMap } from "@/lib/content";
 import { useServices } from "@/lib/useContent";
 
@@ -21,7 +22,7 @@ export function SectionHeader({
         {eyebrow}
       </div>
       <h2 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1] text-fade">
-        {title}
+        {typeof title === "string" ? <Decode text={title} /> : title}
       </h2>
       {subtitle && <p className="mt-5 text-base md:text-lg text-white/50 leading-relaxed">{subtitle}</p>}
     </motion.div>
