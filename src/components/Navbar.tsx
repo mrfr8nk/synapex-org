@@ -58,7 +58,7 @@ export function Navbar() {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "py-2" : "py-4"}`}
     >
       <div className="px-4">
-        <nav className="mx-auto max-w-7xl rounded-full transition-all duration-500 glass-nav">
+        <nav className={`mx-auto rounded-[28px] transition-all duration-700 ease-[cubic-bezier(0.34,1.3,0.64,1)] glass-nav ${scrolled ? "max-w-5xl" : "max-w-7xl"}`}>
           <div className="flex items-center justify-between px-5 py-2.5">
             <Link to="/" className="flex items-center gap-2 group">
               <img src="/synapex-logo.png" alt="Synapex" className="h-8 w-8 object-contain" />

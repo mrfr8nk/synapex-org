@@ -59,14 +59,23 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="text-center mx-auto max-w-5xl text-5xl sm:text-6xl md:text-7xl lg:text-[88px] font-semibold tracking-[-0.04em] leading-[0.95] text-fade"
+        <h1
+          aria-label={c.hero_title}
+          className="text-center mx-auto max-w-5xl text-5xl sm:text-6xl md:text-7xl lg:text-[88px] font-semibold tracking-[-0.04em] leading-[0.95]"
         >
-          {c.hero_title}
-        </motion.h1>
+          {String(c.hero_title).split(" ").map((word: string, i: number) => (
+            <span key={i} aria-hidden="true">
+              <motion.span
+                className="inline-block text-fade pb-[0.08em]"
+                initial={{ opacity: 0, y: 40, filter: "blur(14px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ type: "spring", stiffness: 90, damping: 16, delay: 0.1 + i * 0.09 }}
+              >
+                {word}
+              </motion.span>{" "}
+            </span>
+          ))}
+        </h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -106,7 +115,7 @@ export function Hero() {
           className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-2xl glass max-w-4xl mx-auto"
         >
           {stats.map((s: any, i: number) => (
-            <div key={i} className="bg-black/40 backdrop-blur-xl p-6 text-center">
+            <div key={i} className="bg-black/20 p-6 text-center transition-colors hover:bg-white/[0.06]">
               <div className="text-3xl md:text-4xl font-semibold tracking-tight text-fade">
                 <AnimatedNumber value={s.value} />
               </div>
